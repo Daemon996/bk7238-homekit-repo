@@ -1,0 +1,13 @@
+diff --git a/connectedhomeip/src/platform/Beken/CHIPDevicePlatformConfig.h b/connectedhomeip/src/platform/Beken/CHIPDevicePlatformConfig.h
+index 23a92b2a..888e2289 100755
+--- a/connectedhomeip/src/platform/Beken/CHIPDevicePlatformConfig.h
++++ b/connectedhomeip/src/platform/Beken/CHIPDevicePlatformConfig.h
+@@ -67,7 +67,7 @@
+ //    WARNING: This option makes it possible to circumvent basic chip security functionality.
+ //    Because of this it SHOULD NEVER BE ENABLED IN PRODUCTION BUILDS.
+ //
+-#define CONFIG_ENABLE_BEKEN_DEVICE_INFO 1
++#define CONFIG_ENABLE_BEKEN_DEVICE_INFO 0 // no factory partition on this plug: use test setup params + example DAC
+ 
+ #if CONFIG_ENABLE_BEKEN_DEVICE_INFO
+ #define CHIP_DEVICE_CONFIG_ENABLE_TEST_SETUP_PARAMS 0

@@ -1,0 +1,13 @@
+diff --git a/connectedhomeip/examples/on-off-plug/beken/main/chipinterface.cpp b/connectedhomeip/examples/on-off-plug/beken/main/chipinterface.cpp
+index 03471c0b..a2e1d9b2 100644
+--- a/connectedhomeip/examples/on-off-plug/beken/main/chipinterface.cpp
++++ b/connectedhomeip/examples/on-off-plug/beken/main/chipinterface.cpp
+@@ -134,7 +134,7 @@ static void InitServer(intptr_t context)
+ #endif    
+     PlugMgr().StartUpInit();
+     PrintOnboardingCodes(chip::RendezvousInformationFlags(chip::RendezvousInformationFlag::kBLE));
+-    ProductionQrTcpStart();
++    // ProductionQrTcpStart(); // disabled: factory-test Wi-Fi scan not wanted on this plug
+ }
+ 
+ static void RecordBootCycleAndInitServer(intptr_t context)

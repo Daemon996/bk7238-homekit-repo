@@ -1,0 +1,28 @@
+# Never commit device key material or full flash images (they contain the
+# Tuya KV store with the device's cloud-issued keys).
+*.bin
+*full_2M*
+*backup*
+tuya-seckey.txt
+*secKey*
+*localKey*
+
+# Build artifacts / large upstream trees (reference by commit instead)
+out/
+build/
+matter/
+obk/
+*.elf
+*.map
+*.rbl
+*.o
+*.a
+
+# Python
+__pycache__/
+*.pyc
+re-venv/
+*.venv/
+
+# OS
+.DS_Store

@@ -1,0 +1,51 @@
+This project builds on, patches, or drives several upstream projects. None of
+their source is vendored here; they are referenced by commit so the work is
+reproducible. Each retains its own license, which governs any use of its code.
+
+The patches/ directory contains unified diffs against the Beken/Quectel Matter
+SDK below. A diff is a minimal description of changes for interoperability; the
+underlying files remain under their upstream licenses when you apply the patch
+to a checkout of that SDK.
+
+--------------------------------------------------------------------------------
+1. OpenBeken (OpenBK7231T_App)
+   https://github.com/openshwprojects/OpenBK7231T_App
+   Firmware running on the plug as the intermediate stage; its /api/flash
+   endpoint is what makes the wireless Matter install possible.
+   Version flashed: OpenBK7238 1.18.318.
+   License: the project's upstream license (see that repository).
+
+2. Sparkleiot BK7238 Matter plug SDK (Beken ARMINO + Quectel Matter solution,
+   wrapping project-chip/connectedhomeip)
+   https://github.com/Sparkleiot/matter_bk7238_plug_sdk
+   Pinned commit: c10b9a828e4e85d34c0b49705451cf5d9b054752 (2026-09-24)
+   The Matter firmware source our patches/ apply to. Build: ./build.sh (Linux).
+   Contains:
+     - connectedhomeip (Apache-2.0) — see its LICENSE/NOTICE
+     - a closed, prebuilt Quectel adapter (libqladapt.a) — NOT redistributed here
+     - Beken ARMINO platform/toolchain components — their own licenses
+   This SDK's top-level license: see the repository.
+
+3. wulfftech / tuya-devices-research
+   https://github.com/wulfftech/tuya-devices-research
+   Pinned commit: f74be383a9194a67c885e935a15f391bb0515416 (2026-11-28)
+   The LAN-OTA tooling and reverse-engineering that got stock → OpenBeken, and
+   the Unicorn bootloader emulator (tools/ota_emu.py) that tools/make_matter_ota.py
+   imports to validate the diff2ya/RCZL container against the real bootloader
+   code before flashing.
+   License: Creative Commons Attribution-NonCommercial 4.0 International
+   (CC BY-NC 4.0), Copyright (c) 2026 Shannon Wulff.
+   NOTE: tools/make_matter_ota.py imports from a local checkout of this project
+   at runtime; it is not vendored. Because of the NonCommercial term, do not use
+   that tooling (or this repo's use of it) for commercial purposes.
+
+4. Apple HomeKitADK
+   https://github.com/apple/HomeKitADK
+   Evaluated for the alternative "add HAP to OpenBeken" route (docs/04), not used
+   in the final solution. Apache-2.0.
+
+5. Matter / Connected Home over IP test credentials
+   The build uses the project-chip example Device Attestation Certificate and the
+   standard Matter test onboarding payload (passcode 20202021, discriminator
+   0xF00). These are public test credentials, not a certification.
+--------------------------------------------------------------------------------

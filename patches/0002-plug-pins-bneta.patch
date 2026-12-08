@@ -1,0 +1,22 @@
+diff --git a/connectedhomeip/examples/on-off-plug/beken/main/Plug.cpp b/connectedhomeip/examples/on-off-plug/beken/main/Plug.cpp
+index f9d0daf5..d8799c7e 100644
+--- a/connectedhomeip/examples/on-off-plug/beken/main/Plug.cpp
++++ b/connectedhomeip/examples/on-off-plug/beken/main/Plug.cpp
+@@ -36,7 +36,7 @@ using namespace chip::app::Clusters;
+ 
+ #define ENERGY_EVSE_ENDPOINT 1
+ 
+-#define LED_GPIO        GPIO22
++#define LED_GPIO        GPIO8   // Bneta PLUG_M_SY_V1.1: Wi-Fi LED on P8 (active low)
+ // 通道数量由 PlugConfig.h 中的 PLUG_CHANNELS 控制
+ #define NUM_CHANNELS    Plug::kNumChannels
+ #define NUM_KEYS        1 // 单键控制全部插座
+@@ -52,7 +52,7 @@ static constexpr const char * kBootCycleCountKey            = "plug-boot-cycle-c
+ // Control GPIOs（channels 0-3）与 单键GPIO（GPIO24）
+ // 通过 NUM_CHANNELS 控制实际使用的路数，后续通道不会被访问
+ static const bk_gpio_t CONTROL_GPIOS[4] = { GPIO24, GPIO14, GPIO7, GPIO8 };
+-static const bk_gpio_t KEY_GPIOS[NUM_KEYS]         = { GPIO6 };//pcb上是GPIO26，实际板子上是GPIO6
++static const bk_gpio_t KEY_GPIOS[NUM_KEYS]         = { GPIO9 }; // Bneta PLUG_M_SY_V1.1: button on P9 (pull-up, active low)
+ 
+ // 轮询按键方案：不再使用中断，改为上拉输入+定时轮询读取低电平
+ #define LED_FLASHING_TIMER_DELAY_MS 1000        // 慢闪：1s 周期

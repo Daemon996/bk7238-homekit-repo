@@ -1,0 +1,32 @@
+diff --git a/beken378/func/user_driver/BkDriverFlash.c b/beken378/func/user_driver/BkDriverFlash.c
+index cc23a48f..eed5d2b4 100755
+--- a/beken378/func/user_driver/BkDriverFlash.c
++++ b/beken378/func/user_driver/BkDriverFlash.c
+@@ -101,15 +101,15 @@ const bk_logic_partition_t bk7231_partitions_2M[BK_PARTITION_MAX] =
+         .partition_owner           = BK_FLASH_EMBEDDED,
+         .partition_description     = "Application",
+         .partition_start_addr      = 0x11000,
+-        .partition_length          = 0x132000,
++        .partition_length          = 0x11B000, // Bneta/Tuya bootloader layout: app 0x11000-0x12C000
+         .partition_options         = PAR_OPT_READ_EN | PAR_OPT_WRITE_DIS,
+     },
+     [BK_PARTITION_OTA] =
+     {
+         .partition_owner           = BK_FLASH_EMBEDDED,
+         .partition_description     = "ota",//ota区域只有684Kb，使用lzma压缩算法，控制ota区域大小
+-        .partition_start_addr      = 0x143000,
+-        .partition_length          = 0xab000,
++        .partition_start_addr      = 0x12C000,
++        .partition_length          = 0xB5000, // Tuya OTA download area, ends at bootloader manage blocks 0x1E1000
+         .partition_options         = PAR_OPT_READ_EN | PAR_OPT_WRITE_DIS,
+     },
+     [BK_PARTITION_RF_FIRMWARE] =
+@@ -119,7 +119,7 @@ const bk_logic_partition_t bk7231_partitions_2M[BK_PARTITION_MAX] =
+ #if (CFG_SOC_NAME == SOC_BK7221U)
+         .partition_start_addr      = 0x1e0000,// bootloader unused space for rf cal+mac related info.
+ #else
+-        .partition_start_addr      = 0x1ee000,// for rf related info
++        .partition_start_addr      = 0x1e3000,// Bneta: factory RF calibration TLV lives at 0x1E3000
+ #endif
+         .partition_length          = 0x1000,
+         .partition_options         = PAR_OPT_READ_EN | PAR_OPT_WRITE_DIS,
